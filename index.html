@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المساعد القانوني الذكي - AI Legal Assistant Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <h1>المساعد القانوني الذكي</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#history" class="nav-link">السجل</a>
+                <a href="#about" class="nav-link">حول النظام</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="container">
+            <!-- Query Panel -->
+            <section class="query-panel card">
+                <h2 class="section-title">
+                    <i class="fas fa-question-circle"></i>
+                    اطرح سؤالك القانوني
+                </h2>
+                <form id="queryForm" class="query-form">
+                    <div class="form-group">
+                        <label for="legalQuery" class="form-label">وصف المشكلة القانونية</label>
+                        <textarea 
+                            id="legalQuery" 
+                            class="query-input" 
+                            rows="4" 
+                            placeholder="اكتب سؤالك القانوني أو وصف مشكلتك بالتفصيل... مثال: حاول المؤجر زيادة الإيجار خلال مدة العقد، ما هي حقوقي؟"
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="legalDomain" class="form-label">المجال القانوني (اختياري)</label>
+                            <select id="legalDomain" class="domain-select">
+                                <option value="">تحديد تلقائي</option>
+                                <option value="labor">قانون العمل</option>
+                                <option value="rental">قانون الإيجار</option>
+                                <option value="corporate">قانون الشركات</option>
+                                <option value="personal">قانون الأحوال الشخصية</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="language" class="form-label">اللغة</label>
+                            <select id="language" class="language-select">
+                                <option value="ar">العربية</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-search"></i>
+                        تحليل الاستعلام
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <!-- Domain & Relevance Panel -->
+                <section class="domain-panel card">
+                    <h2 class="section-title">
+                        <i class="fas fa-tag"></i>
+                        التصنيف والملاءمة
+                    </h2>
+                    <div class="domain-info">
+                        <div class="domain-badge">
+                            <span class="domain-label">المجال القانوني:</span>
+                            <span id="predictedDomain" class="domain-value">قانون العمل</span>
+                        </div>
+                        <div class="confidence-badge">
+                            <span class="confidence-label">مستوى الثقة:</span>
+                            <span id="confidenceLevel" class="confidence-value high">92%</span>
+                        </div>
+                    </div>
+                    <div class="entities-extracted">
+                        <h3>الكيانات المستخرجة:</h3>
+                        <div class="entities-tags">
+                            <span class="entity-tag">إنهاء عقد</span>
+                            <span class="entity-tag">إشعار مسبق</span>
+                            <span class="entity-tag">حقوق الموظف</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Legal Sources Panel -->
+                <section class="sources-panel card">
+                    <h2 class="section-title">
+                        <i class="fas fa-book"></i>
+                        المصادر القانونية المسترجعة
+                    </h2>
+                    <div class="sources-list" id="sourcesList">
+                        <!-- Source items will be added dynamically -->
+                    </div>
+                </section>
+
+                <!-- Explanation & Recommendations Panel -->
+                <section class="explanation-panel card">
+                    <h2 class="section-title">
+                        <i class="fas fa-lightbulb"></i>
+                        الشرح المبسط والتوصيات
+                    </h2>
+                    
+                    <div class="explanation-content">
+                        <div class="rights-obligations">
+                            <h3><i class="fas fa-gavel"></i> الحقوق والالتزامات</h3>
+                            <div id="rightsContent" class="content-box">
+                                <!-- Content will be added dynamically -->
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h3><i class="fas fa-tasks"></i> الخطوات المقترحة</h3>
+                            <div id="recommendationsContent" class="content-box">
+                                <!-- Content will be added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="disclaimer">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p><strong>تنبيه مهم:</strong> هذه المعلومات هي إرشادات أولية فقط ولا تعتبر استشارة قانونية رسمية. يُنصح بالاستعانة بمحامٍ مؤهل للمسائل المعقدة أو عالية المخاطر.</p>
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn primary" id="downloadReportBtn">
+                        <i class="fas fa-download"></i>
+                        تحميل التقرير
+                    </button>
+                    <button class="action-btn secondary" id="requestLawyerBtn">
+                        <i class="fas fa-user-tie"></i>
+                        طلب التواصل مع محامي
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <section class="history-panel card" id="historySection">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 class="section-title" style="margin: 0;">
+                        <i class="fas fa-history"></i>
+                        سجل الاستعلامات
+                    </h2>
+                    <button class="btn-clear-history" id="clearHistoryBtn" onclick="clearAllHistory()" style="display: none;">
+                        <i class="fas fa-trash"></i>
+                        مسح السجل
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">لا توجد استعلامات سابقة في هذه الجلسة</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AI Legal Assistant Dashboard - نظام المساعد القانوني الذكي</p>
+            <p>تم التطوير لدعم الوصول إلى المعلومات القانونية في المملكة العربية السعودية</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>جاري تحليل الاستعلام واسترجاع المعلومات القانونية...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

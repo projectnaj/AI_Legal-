@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن - AI Legal Assistant Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-logo">
+                <i class="fas fa-user-shield"></i>
+                <h1>لوحة تحكم الأدمن</h1>
+            </div>
+            <div class="admin-nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> الرئيسية
+                </a>
+                <button class="logout-btn" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Main Container -->
+    <main class="admin-main">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#legal-content" class="sidebar-link active" data-section="legal-content">
+                        <i class="fas fa-book"></i>
+                        <span>إدارة المحتوى القانوني</span>
+                    </a>
+                    <a href="#lawyers" class="sidebar-link" data-section="lawyers">
+                        <i class="fas fa-user-tie"></i>
+                        <span>إدارة المحامين</span>
+                    </a>
+                    <a href="#system-logs" class="sidebar-link" data-section="system-logs">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>سجلات النظام</span>
+                    </a>
+                    <a href="#statistics" class="sidebar-link" data-section="statistics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>الإحصائيات</span>
+                    </a>
+                    <a href="#settings" class="sidebar-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </nav>
+        </aside>
+
+        <!-- Admin Content Area -->
+        <div class="admin-content">
+                <!-- Legal Content Management Section -->
+                <section id="legal-content" class="admin-section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-book"></i> إدارة المحتوى القانوني</h2>
+                        <button class="btn-primary" onclick="showAddLegalContentModal()">
+                            <i class="fas fa-plus"></i> إضافة محتوى قانوني جديد
+                        </button>
+                    </div>
+
+                    <!-- Search and Filter -->
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="legalSearch" placeholder="البحث في المحتوى القانوني..." onkeyup="filterLegalContent()">
+                        </div>
+                        <select id="legalDomainFilter" class="filter-select" onchange="filterLegalContent()">
+                            <option value="">جميع المجالات</option>
+                            <option value="labor">قانون العمل</option>
+                            <option value="rental">قانون الإيجار</option>
+                            <option value="corporate">قانون الشركات</option>
+                            <option value="personal">قانون الأحوال الشخصية</option>
+                        </select>
+                        <select id="legalTypeFilter" class="filter-select" onchange="filterLegalContent()">
+                            <option value="">جميع الأنواع</option>
+                            <option value="article">مادة قانونية</option>
+                            <option value="case">قضية قضائية</option>
+                            <option value="regulation">تنظيم</option>
+                        </select>
+                    </div>
+
+                    <!-- Legal Content Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الحالة/المادة</th>
+                                    <th>النوع</th>
+                                    <th>المجال</th>
+                                    <th>النص القانوني</th>
+                                    <th>ملخص القضية</th>
+                                    <th>الحقوق والالتزامات</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="legalContentTableBody">
+                                <!-- Content will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="page-btn" onclick="changePage('prev')">
+                            <i class="fas fa-chevron-right"></i> السابق
+                        </button>
+                        <span class="page-info" id="pageInfo">الصفحة 1 من 5</span>
+                        <button class="page-btn" onclick="changePage('next')">
+                            التالي <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Lawyers Management Section -->
+                <section id="lawyers" class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-user-tie"></i> إدارة المحامين</h2>
+                        <button class="btn-primary" onclick="showAddLawyerModal()">
+                            <i class="fas fa-plus"></i> إضافة محامي جديد
+                        </button>
+                    </div>
+
+                    <!-- Lawyers Table -->
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>التخصص</th>
+                                    <th>المدينة</th>
+                                    <th>الهاتف</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lawyersTableBody">
+                                <!-- Content will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- System Logs Section -->
+                <section id="system-logs" class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clipboard-list"></i> سجلات النظام</h2>
+                        <div class="header-actions">
+                            <button class="btn-secondary" onclick="exportLogs()">
+                                <i class="fas fa-download"></i> تصدير السجلات
+                            </button>
+                            <button class="btn-danger" onclick="clearLogs()">
+                                <i class="fas fa-trash"></i> مسح السجلات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Logs Filter -->
+                    <div class="filter-bar">
+                        <select id="logLevelFilter" class="filter-select" onchange="filterLogs()">
+                            <option value="">جميع المستويات</option>
+                            <option value="info">معلومات</option>
+                            <option value="warning">تحذير</option>
+                            <option value="error">خطأ</option>
+                        </select>
+                        <input type="date" id="logDateFilter" class="filter-select" onchange="filterLogs()">
+                    </div>
+
+                    <!-- Logs List -->
+                    <div class="logs-container" id="logsContainer">
+                        <!-- Logs will be loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section id="statistics" class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> الإحصائيات</h2>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalLegalContent">0</h3>
+                                <p>إجمالي المحتوى القانوني</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalLawyers">0</h3>
+                                <p>إجمالي المحامين</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalQueries">0</h3>
+                                <p>إجمالي الاستعلامات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalUsers">0</h3>
+                                <p>المستخدمون النشطون</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Domain Distribution Chart -->
+                    <div class="chart-container">
+                        <h3>توزيع الاستعلامات حسب المجال القانوني</h3>
+                        <div class="chart-bars">
+                            <div class="chart-bar-item">
+                                <div class="bar-label">قانون العمل</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 45%"></div>
+                                    <span class="bar-value">45%</span>
+                                </div>
+                            </div>
+                            <div class="chart-bar-item">
+                                <div class="bar-label">قانون الإيجار</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 25%"></div>
+                                    <span class="bar-value">25%</span>
+                                </div>
+                            </div>
+                            <div class="chart-bar-item">
+                                <div class="bar-label">قانون الشركات</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 20%"></div>
+                                    <span class="bar-value">20%</span>
+                                </div>
+                            </div>
+                            <div class="chart-bar-item">
+                                <div class="bar-label">قانون الأحوال الشخصية</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 10%"></div>
+                                    <span class="bar-value">10%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="admin-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cog"></i> الإعدادات</h2>
+                    </div>
+
+                    <div class="settings-container">
+                        <div class="setting-group">
+                            <h3>إعدادات النظام</h3>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="enableLawyerContact" checked>
+                                    تفعيل خيار التواصل مع المحامين
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="enableQueryHistory" checked>
+                                    تفعيل حفظ سجل الاستعلامات
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    حد أدنى لدرجة الملاءمة:
+                                    <input type="number" id="minSimilarityThreshold" value="70" min="0" max="100" class="setting-input">
+                                    %
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <h3>إعادة فهرسة البيانات</h3>
+                            <p class="setting-description">إعادة بناء فهرس البحث عند إضافة أو تحديث المحتوى القانوني</p>
+                            <button class="btn-primary" onclick="rebuildIndex()">
+                                <i class="fas fa-sync"></i> إعادة فهرسة الآن
+                            </button>
+                        </div>
+
+                        <div class="setting-group">
+                            <h3>استيراد/تصدير البيانات</h3>
+                            <div class="import-export-actions">
+                                <button class="btn-secondary" onclick="importData()">
+                                    <i class="fas fa-upload"></i> استيراد بيانات
+                                </button>
+                                <button class="btn-secondary" onclick="exportData()">
+                                    <i class="fas fa-download"></i> تصدير بيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        </div>
+    </main>
+
+    <!-- Add Legal Content Modal -->
+    <div id="addLegalContentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة محتوى قانوني جديد</h2>
+                <button class="modal-close" onclick="closeModal('addLegalContentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addLegalContentForm" onsubmit="handleAddLegalContent(event)">
+                <div class="form-group">
+                    <label>رقم الحالة/المادة *</label>
+                    <input type="text" id="legalCaseNumber" required>
+                </div>
+                <div class="form-group">
+                    <label>النوع *</label>
+                    <select id="legalContentType" required>
+                        <option value="">اختر النوع</option>
+                        <option value="article">مادة قانونية</option>
+                        <option value="case">قضية قضائية</option>
+                        <option value="regulation">تنظيم</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المجال القانوني *</label>
+                    <select id="legalContentDomain" required>
+                        <option value="">اختر المجال</option>
+                        <option value="labor">قانون العمل</option>
+                        <option value="rental">قانون الإيجار</option>
+                        <option value="corporate">قانون الشركات</option>
+                        <option value="personal">قانون الأحوال الشخصية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>النص القانوني *</label>
+                    <textarea id="legalText" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ملخص القضية</label>
+                    <textarea id="caseSummary" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الحكم/القرار</label>
+                    <textarea id="judgment" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الحقوق والالتزامات</label>
+                    <textarea id="rightsObligations" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addLegalContentModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Legal Content Modal -->
+    <div id="editLegalContentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل المحتوى القانوني</h2>
+                <button class="modal-close" onclick="closeModal('editLegalContentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editLegalContentForm" onsubmit="handleEditLegalContent(event)">
+                <input type="hidden" id="editLegalId">
+                <!-- Same fields as add form -->
+                <div class="form-group">
+                    <label>رقم الحالة/المادة *</label>
+                    <input type="text" id="editLegalCaseNumber" required>
+                </div>
+                <div class="form-group">
+                    <label>النوع *</label>
+                    <select id="editLegalContentType" required>
+                        <option value="">اختر النوع</option>
+                        <option value="article">مادة قانونية</option>
+                        <option value="case">قضية قضائية</option>
+                        <option value="regulation">تنظيم</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المجال القانوني *</label>
+                    <select id="editLegalContentDomain" required>
+                        <option value="">اختر المجال</option>
+                        <option value="labor">قانون العمل</option>
+                        <option value="rental">قانون الإيجار</option>
+                        <option value="corporate">قانون الشركات</option>
+                        <option value="personal">قانون الأحوال الشخصية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>النص القانوني *</label>
+                    <textarea id="editLegalText" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ملخص القضية</label>
+                    <textarea id="editCaseSummary" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الحكم/القرار</label>
+                    <textarea id="editJudgment" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>الحقوق والالتزامات</label>
+                    <textarea id="editRightsObligations" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('editLegalContentModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Lawyer Modal -->
+    <div id="addLawyerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة محامي جديد</h2>
+                <button class="modal-close" onclick="closeModal('addLawyerModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addLawyerForm" onsubmit="handleAddLawyer(event)">
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" id="lawyerName" required>
+                </div>
+                <div class="form-group">
+                    <label>التخصص *</label>
+                    <select id="lawyerSpecialty" required>
+                        <option value="">اختر التخصص</option>
+                        <option value="labor">قانون العمل</option>
+                        <option value="rental">قانون الإيجار</option>
+                        <option value="corporate">قانون الشركات</option>
+                        <option value="personal">قانون الأحوال الشخصية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المدينة *</label>
+                    <input type="text" id="lawyerCity" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف *</label>
+                    <input type="tel" id="lawyerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="lawyerEmail">
+                </div>
+                <div class="form-group">
+                    <label>مكتب المحاماة (اختياري)</label>
+                    <input type="text" id="lawyerOffice">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addLawyerModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Lawyer Modal -->
+    <div id="editLawyerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل بيانات المحامي</h2>
+                <button class="modal-close" onclick="closeModal('editLawyerModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editLawyerForm" onsubmit="handleEditLawyer(event)">
+                <input type="hidden" id="editLawyerId">
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" id="editLawyerName" required>
+                </div>
+                <div class="form-group">
+                    <label>التخصص *</label>
+                    <select id="editLawyerSpecialty" required>
+                        <option value="">اختر التخصص</option>
+                        <option value="labor">قانون العمل</option>
+                        <option value="rental">قانون الإيجار</option>
+                        <option value="corporate">قانون الشركات</option>
+                        <option value="personal">قانون الأحوال الشخصية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المدينة *</label>
+                    <input type="text" id="editLawyerCity" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف *</label>
+                    <input type="tel" id="editLawyerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="editLawyerEmail">
+                </div>
+                <div class="form-group">
+                    <label>مكتب المحاماة (اختياري)</label>
+                    <input type="text" id="editLawyerOffice">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('editLawyerModal')">إلغاء</button>
+                    <button type="submit" class="btn-primary">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
+
